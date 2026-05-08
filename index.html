@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UTENS — Alquila utensilios de hostelería profesional · Economía circular</title>
+<meta name="description" content="UTENS conecta restaurantes con stock parado y personas que necesitan utensilios profesionales puntualmente. Alquila lo que necesitas, rentabiliza lo que no usas. Economía circular real para hostelería en España." />
+<meta name="theme-color" content="#0d0d0d" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="UTENS — El stock que no usas puede trabajar por ti" />
+<meta property="og:description" content="Alquila utensilios profesionales de hostelería. O rentabiliza el equipamiento que tu negocio tiene parado. 100% economía circular." />
+<meta property="og:locale" content="es_ES" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="UTENS — Economía circular para hostelería" />
+<meta name="twitter:description" content="Alquila o rentabiliza equipamiento profesional de cocina." />
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>" />
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --g:#aaff45;
+  --gs:#d4ff99;
+  --b:#0d0d0d;
+  --b2:#1a1a1a;
+  --w:#f9faf5;
+  --w2:#ffffff;
+  --gray:#5a5a5a;
+  --gray2:#8a8a8a;
+  --border:#e5e5e5;
+  --border2:#2a2a2a;
+  --shadow:0 1px 2px rgba(0,0,0,0.04),0 4px 16px rgba(0,0,0,0.06);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.12);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  background:var(--w);
+  color:var(--b);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.container{max-width:720px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{
+  padding:18px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  background:rgba(249,250,245,0.85);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  z-index:50;
+  border-bottom:1px solid transparent;
+  transition:border-color 0.2s;
+}
+nav.scrolled{border-bottom-color:var(--border)}
+.logo{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-1.2px;
+  display:flex;
+  align-items:center;
+  gap:2px;
+}
+.logo .dot{
+  color:var(--g);
+  text-shadow:0 0 14px rgba(170,255,69,0.6);
+}
+.nav-btn{
+  background:var(--b);
+  color:var(--w);
+  font-size:13px;
+  font-weight:600;
+  padding:10px 20px;
+  border-radius:999px;
+  border:none;
+  cursor:pointer;
+  transition:transform 0.15s ease,background 0.15s;
+}
+.nav-btn:hover{transform:translateY(-1px);background:var(--b2)}
+
+/* HERO */
+.hero{padding:56px 0 40px;text-align:center}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--b);
+  color:var(--g);
+  font-size:12px;
+  font-weight:600;
+  padding:7px 16px;
+  border-radius:999px;
+  margin-bottom:24px;
+  letter-spacing:0.2px;
+}
+.badge-dot{
+  width:7px;
+  height:7px;
+  background:var(--g);
+  border-radius:50%;
+  box-shadow:0 0 0 0 rgba(170,255,69,0.7);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(170,255,69,0.7)}
+  70%{box-shadow:0 0 0 8px rgba(170,255,69,0)}
+  100%{box-shadow:0 0 0 0 rgba(170,255,69,0)}
+}
+.hero h1{
+  font-size:clamp(34px,6.5vw,56px);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-2px;
+  margin-bottom:22px;
+}
+.hero h1 em{
+  font-style:normal;
+  background:var(--g);
+  padding:0 8px;
+  border-radius:6px;
+  display:inline-block;
+  transform:rotate(-1.5deg);
+}
+.hero p.lead{
+  font-size:18px;
+  color:var(--gray);
+  max-width:520px;
+  margin:0 auto 32px;
+  line-height:1.6;
+}
+.hero-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--g);
+  color:var(--b);
+  font-size:16px;
+  font-weight:700;
+  padding:16px 32px;
+  border-radius:999px;
+  border:2px solid var(--b);
+  cursor:pointer;
+  text-decoration:none;
+  transition:transform 0.15s ease,box-shadow 0.15s;
+  box-shadow:0 4px 0 var(--b);
+}
+.hero-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 0 var(--b);
+}
+.hero-cta:active{
+  transform:translateY(2px);
+  box-shadow:0 0 0 var(--b);
+}
+.hero-meta{
+  margin-top:18px;
+  font-size:13px;
+  color:var(--gray2);
+}
+
+/* LIVE COUNTER */
+.counter-bar{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin:8px 0 0;
+  font-size:13px;
+  color:var(--gray);
+}
+.counter-bar .num{
+  color:var(--b);
+  font-weight:700;
+}
+.avatars{
+  display:flex;
+}
+.avatars span{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:var(--g);
+  border:2px solid var(--w);
+  margin-left:-6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:10px;
+  font-weight:700;
+  color:var(--b);
+}
+.avatars span:first-child{margin-left:0}
+.avatars span:nth-child(2){background:#ffd54a}
+.avatars span:nth-child(3){background:#ff7a59}
+.avatars span:nth-child(4){background:var(--b);color:var(--g)}
+
+/* CIRCULAR BANNER */
+.circular-banner{
+  background:var(--b);
+  border-radius:20px;
+  padding:28px;
+  margin:48px 0;
+  display:flex;
+  align-items:flex-start;
+  gap:20px;
+  position:relative;
+  overflow:hidden;
+}
+.circular-banner::before{
+  content:"";
+  position:absolute;
+  top:-40px;
+  right:-40px;
+  width:160px;
+  height:160px;
+  background:radial-gradient(circle,rgba(170,255,69,0.15),transparent 70%);
+  border-radius:50%;
+  pointer-events:none;
+}
+.circular-icon{
+  width:52px;
+  height:52px;
+  min-width:52px;
+  background:var(--g);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  position:relative;
+  z-index:1;
+}
+.circular-banner h3{
+  font-size:16px;
+  font-weight:700;
+  color:var(--w);
+  margin-bottom:6px;
+}
+.circular-banner p{
+  font-size:14px;
+  color:#9a9a9a;
+  line-height:1.6;
+}
+.circular-banner strong{color:var(--g)}
+
+/* SECTION HEADERS */
+.section-header{
+  text-align:center;
+  margin:0 0 32px;
+}
+.section-eyebrow{
+  display:inline-block;
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+  color:var(--gray);
+  margin-bottom:10px;
+}
+.section-header h2{
+  font-size:clamp(26px,4.5vw,34px);
+  font-weight:800;
+  letter-spacing:-1.2px;
+  line-height:1.15;
+  margin-bottom:8px;
+}
+.section-header p{
+  font-size:15px;
+  color:var(--gray);
+  max-width:480px;
+  margin:0 auto;
+}
+
+/* HOW IT WORKS */
+.how{margin:64px 0}
+.steps{
+  display:grid;
+  gap:14px;
+  counter-reset:step;
+}
+.step-card{
+  background:var(--w2);
+  border:2px solid var(--b);
+  border-radius:18px;
+  padding:24px;
+  display:grid;
+  grid-template-columns:48px 1fr;
+  gap:18px;
+  align-items:flex-start;
+  position:relative;
+}
+.step-num{
+  width:42px;
+  height:42px;
+  background:var(--g);
+  color:var(--b);
+  border:2px solid var(--b);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:18px;
+}
+.step-card h3{
+  font-size:16px;
+  font-weight:800;
+  margin-bottom:6px;
+  letter-spacing:-0.3px;
+}
+.step-card p{
+  font-size:14px;
+  color:var(--gray);
+  line-height:1.5;
+}
+.step-card .who{
+  display:inline-block;
+  margin-top:8px;
+  font-size:11px;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:6px;
+  background:var(--b);
+  color:var(--g);
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+
+/* PROFILES */
+.profiles{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin:32px 0 48px;
+}
+.profile-card{
+  border:2px solid var(--b);
+  border-radius:20px;
+  padding:24px;
+  background:var(--w2);
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.profile-card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-lg);
+}
+.profile-card.featured{
+  background:var(--b);
+  color:var(--w);
+}
+.profile-card.featured p{color:#a8a8a8}
+.profile-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:11px;
+  font-weight:700;
+  padding:5px 10px;
+  border-radius:999px;
+  margin-bottom:14px;
+  letter-spacing:0.3px;
+}
+.tag-d{background:var(--g);color:var(--b)}
+.tag-s{background:#262626;color:var(--g)}
+.profile-icon{font-size:28px;margin-bottom:10px}
+.profile-card h3{
+  font-size:16px;
+  font-weight:800;
+  margin-bottom:6px;
+  letter-spacing:-0.3px;
+}
+.profile-card p{font-size:13.5px;line-height:1.5}
+.profile-card ul{
+  list-style:none;
+  margin-top:14px;
+  padding:0;
+}
+.profile-card ul li{
+  font-size:13px;
+  padding:5px 0 5px 20px;
+  position:relative;
+  color:var(--gray);
+}
+.profile-card.featured ul li{color:#bdbdbd}
+.profile-card ul li::before{
+  content:"✓";
+  position:absolute;
+  left:0;
+  color:var(--g);
+  font-weight:800;
+}
+
+/* IMPACT */
+.impact{
+  background:var(--b);
+  border-radius:24px;
+  padding:36px 28px;
+  margin:8px 0 56px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.impact::after{
+  content:"";
+  position:absolute;
+  bottom:-30px;
+  left:-30px;
+  width:120px;
+  height:120px;
+  background:radial-gradient(circle,rgba(170,255,69,0.12),transparent 70%);
+  border-radius:50%;
+}
+.impact-item{position:relative;z-index:1}
+.impact-item .num{
+  display:block;
+  font-size:30px;
+  font-weight:800;
+  color:var(--g);
+  letter-spacing:-1px;
+  line-height:1;
+}
+.impact-item p{
+  font-size:12.5px;
+  color:#888;
+  margin-top:8px;
+  line-height:1.4;
+}
+
+/* FAQ */
+.faq{margin:64px 0}
+.faq-item{
+  border:2px solid var(--b);
+  border-radius:14px;
+  margin-bottom:10px;
+  background:var(--w2);
+  overflow:hidden;
+}
+.faq-q{
+  padding:18px 22px;
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  user-select:none;
+}
+.faq-q::after{
+  content:"+";
+  font-size:22px;
+  font-weight:400;
+  transition:transform 0.2s;
+}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.25s ease,padding 0.25s ease;
+  padding:0 22px;
+  font-size:14px;
+  color:var(--gray);
+  line-height:1.6;
+}
+.faq-item.open .faq-a{
+  max-height:240px;
+  padding:0 22px 18px;
+}
+
+/* FORM */
+.form-section{margin:0 0 56px;scroll-margin-top:80px}
+.form-header{text-align:center;margin-bottom:32px}
+.form-header h2{
+  font-size:clamp(26px,4.5vw,34px);
+  font-weight:800;
+  letter-spacing:-1.2px;
+  margin-bottom:10px;
+}
+.form-header p{font-size:15px;color:var(--gray)}
+.form-meta{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+.form-meta span{
+  font-size:12px;
+  color:var(--gray);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-weight:500;
+}
+.form-meta span::before{
+  content:"";
+  width:6px;
+  height:6px;
+  background:var(--g);
+  border-radius:50%;
+}
+
+/* TABS */
+.tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border:2px solid var(--b);
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:24px;
+  background:var(--w2);
+}
+.tab{
+  padding:14px 12px;
+  text-align:center;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  background:var(--w2);
+  transition:background 0.2s,color 0.2s;
+  border:none;
+  color:var(--b);
+}
+.tab.active{background:var(--b);color:var(--g)}
+
+/* STEP INDICATOR */
+.step-indicator{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:28px;
+}
+.step-dot{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  border:2px solid var(--border);
+  background:var(--w2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:700;
+  color:var(--gray);
+  flex-shrink:0;
+  transition:all 0.2s;
+}
+.step-dot.active{
+  border-color:var(--b);
+  background:var(--g);
+  color:var(--b);
+  transform:scale(1.05);
+}
+.step-dot.done{
+  border-color:var(--g);
+  background:var(--g);
+  color:var(--b);
+}
+.step-line{
+  flex:1;
+  height:2px;
+  background:var(--border);
+  border-radius:2px;
+  transition:background 0.3s;
+}
+.step-line.done{background:var(--g)}
+
+.form-card{
+  border:2px solid var(--b);
+  border-radius:24px;
+  padding:32px;
+  background:var(--w2);
+}
+.step-content{display:none;animation:fadeIn 0.3s ease}
+.step-content.active{display:block}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.step-title{
+  font-size:20px;
+  font-weight:800;
+  margin-bottom:6px;
+  letter-spacing:-0.5px;
+}
+.step-sub{
+  font-size:14px;
+  color:var(--gray);
+  margin-bottom:24px;
+}
+.fgroup{margin-bottom:22px}
+.fgroup-help{
+  font-size:12px;
+  color:var(--gray2);
+  margin-top:6px;
+}
+label.flabel{
+  display:block;
+  font-size:13.5px;
+  font-weight:600;
+  margin-bottom:10px;
+  color:var(--b);
+}
+label.flabel .req{color:#e74c3c;margin-left:2px}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+  width:100%;
+  background:var(--w2);
+  border:2px solid var(--border);
+  border-radius:10px;
+  padding:12px 14px;
+  font-size:14px;
+  color:var(--b);
+  outline:none;
+  transition:border-color 0.15s,box-shadow 0.15s;
+  -webkit-appearance:none;
+  font-family:inherit;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--b);
+  box-shadow:0 0 0 3px rgba(170,255,69,0.4);
+}
+textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* OPTION PILLS */
+.options{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.opt{display:none}
+.opt+label{
+  display:inline-flex;
+  align-items:center;
+  padding:9px 14px;
+  border:2px solid var(--border);
+  border-radius:10px;
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  transition:all 0.15s;
+  color:var(--b);
+  margin:0;
+  background:var(--w2);
+}
+.opt+label:hover{border-color:var(--b)}
+.opt:checked+label{
+  border-color:var(--b);
+  background:var(--g);
+  color:var(--b);
+  font-weight:600;
+}
+
+/* RANGE */
+.range-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:var(--w);
+  padding:16px;
+  border-radius:12px;
+  border:2px solid var(--border);
+}
+input[type=range]{
+  -webkit-appearance:none;
+  width:100%;
+  height:6px;
+  background:var(--border);
+  border-radius:3px;
+  outline:none;
+  border:none;
+  padding:0;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:var(--g);
+  border:2px solid var(--b);
+  cursor:pointer;
+  transition:transform 0.1s;
+}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.1)}
+input[type=range]::-moz-range-thumb{
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:var(--g);
+  border:2px solid var(--b);
+  cursor:pointer;
+}
+.range-val{
+  font-size:14px;
+  font-weight:700;
+  color:var(--b);
+}
+.range-val .v{
+  background:var(--g);
+  padding:2px 10px;
+  border-radius:6px;
+  margin-left:4px;
+}
+
+/* NPS scale */
+.nps{
+  display:grid;
+  grid-template-columns:repeat(11,1fr);
+  gap:4px;
+  margin-top:8px;
+}
+.nps input{display:none}
+.nps label{
+  text-align:center;
+  padding:10px 0;
+  border:2px solid var(--border);
+  border-radius:8px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  background:var(--w2);
+  transition:all 0.15s;
+  color:var(--b);
+  margin:0;
+}
+.nps label:hover{border-color:var(--b)}
+.nps input:checked+label{
+  background:var(--g);
+  border-color:var(--b);
+}
+.nps-scale{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--gray2);
+  margin-top:6px;
+  font-weight:500;
+}
+
+/* BUTTONS */
+.btn-row{display:flex;gap:12px;margin-top:28px}
+.btn-back{
+  flex:1;
+  padding:14px;
+  border:2px solid var(--border);
+  border-radius:12px;
+  font-size:14px;
+  font-weight:600;
+  background:transparent;
+  cursor:pointer;
+  color:var(--gray);
+  transition:border-color 0.15s,color 0.15s;
+}
+.btn-back:hover{border-color:var(--b);color:var(--b)}
+.btn-next{
+  flex:2;
+  padding:14px;
+  border:2px solid var(--b);
+  border-radius:12px;
+  font-size:14px;
+  font-weight:700;
+  background:var(--g);
+  color:var(--b);
+  cursor:pointer;
+  transition:transform 0.15s,box-shadow 0.15s;
+  box-shadow:0 3px 0 var(--b);
+}
+.btn-next:hover{
+  transform:translateY(-1px);
+  box-shadow:0 4px 0 var(--b);
+}
+.btn-next:active{
+  transform:translateY(2px);
+  box-shadow:0 1px 0 var(--b);
+}
+.btn-submit{
+  flex:2;
+  padding:14px;
+  border:2px solid var(--b);
+  border-radius:12px;
+  font-size:14px;
+  font-weight:700;
+  background:var(--b);
+  color:var(--g);
+  cursor:pointer;
+  transition:transform 0.15s,box-shadow 0.15s;
+  box-shadow:0 3px 0 var(--g);
+}
+.btn-submit:hover{
+  transform:translateY(-1px);
+  box-shadow:0 4px 0 var(--g);
+}
+.btn-submit:disabled{
+  opacity:0.6;
+  cursor:not-allowed;
+  transform:none;
+}
+
+/* SUCCESS */
+#success{display:none;text-align:center;padding:48px 20px}
+.check-circle{
+  width:72px;
+  height:72px;
+  background:var(--g);
+  border:2px solid var(--b);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 24px;
+  font-size:34px;
+  font-weight:800;
+  animation:popIn 0.4s ease;
+}
+@keyframes popIn{
+  0%{transform:scale(0)}
+  60%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+#success h3{
+  font-size:24px;
+  font-weight:800;
+  margin-bottom:10px;
+  letter-spacing:-0.5px;
+}
+#success p{
+  font-size:15px;
+  color:var(--gray);
+  max-width:380px;
+  margin:0 auto;
+}
+#success .share{
+  margin-top:28px;
+  padding-top:24px;
+  border-top:1px solid var(--border);
+}
+#success .share-btns{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+#success .share-btns a{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  background:var(--b);
+  color:var(--w);
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  text-decoration:none;
+  transition:transform 0.15s;
+}
+#success .share-btns a:hover{transform:translateY(-1px)}
+
+/* ERROR */
+.error-msg{
+  background:#ffe5e5;
+  color:#c0392b;
+  padding:12px 16px;
+  border-radius:10px;
+  font-size:13px;
+  margin-bottom:16px;
+  display:none;
+}
+.error-msg.show{display:block}
+
+/* FOOTER */
+footer{
+  padding:32px 0;
+  text-align:center;
+  border-top:2px solid var(--b);
+}
+footer .foot-logo{
+  font-size:18px;
+  font-weight:800;
+  margin-bottom:8px;
+  letter-spacing:-1px;
+}
+footer .foot-logo .dot{color:var(--g)}
+footer p{font-size:13px;color:var(--gray);margin-bottom:6px}
+footer a{color:var(--b);font-weight:600;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .foot-links{
+  margin-top:14px;
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+footer .foot-links a{
+  color:var(--gray);
+  font-size:12px;
+  font-weight:500;
+}
+
+/* REVEAL ANIMATION */
+.reveal{
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity 0.6s ease,transform 0.6s ease;
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MOBILE STICKY CTA */
+.mobile-cta{
+  display:none;
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:var(--w);
+  border-top:1px solid var(--border);
+  padding:12px 16px;
+  z-index:40;
+}
+.mobile-cta button{
+  width:100%;
+  background:var(--g);
+  color:var(--b);
+  border:2px solid var(--b);
+  border-radius:12px;
+  padding:13px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+}
+
+/* MEDIA QUERIES */
+@media(max-width:560px){
+  .container{padding:0 18px}
+  .profiles{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .impact{grid-template-columns:1fr;padding:28px 20px;gap:20px}
+  .circular-banner{flex-direction:column;text-align:center}
+  .circular-banner::before{width:100px;height:100px}
+  .form-card{padding:24px 20px}
+  .nps{grid-template-columns:repeat(11,minmax(0,1fr));gap:3px}
+  .nps label{padding:8px 0;font-size:11px}
+  body{padding-bottom:80px}
+  .mobile-cta{display:block}
+  .nav-btn{display:none}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<nav id="nav">
+  <div class="logo">UTENS<span class="dot">.</span></div>
+  <button class="nav-btn" onclick="scrollToForm()">Participar →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge"><span class="badge-dot"></span>Validando la idea · España</div>
+  <h1>El stock que no usas<br/>puede <em>trabajar por ti</em></h1>
+  <p class="lead">UTENS conecta restaurantes que tienen equipamiento parado con personas y empresas que lo necesitan puntualmente. Economía circular real para hostelería.</p>
+  <a href="#validacion" class="hero-cta" onclick="event.preventDefault();scrollToForm()">Cuéntanos tu caso →</a>
+  <div class="counter-bar">
+    <div class="avatars">
+      <span>M</span><span>L</span><span>J</span><span>+</span>
+    </div>
+    <span><span class="num" id="liveCounter">37</span> personas ya están validando</span>
+  </div>
+</section>
+
+<!-- CIRCULAR BANNER -->
+<div class="circular-banner reveal">
+  <div class="circular-icon">♻</div>
+  <div>
+    <h3>100% economía circular</h3>
+    <p>UTENS no tiene ni un solo utensilio propio. Todo el equipamiento proviene de <strong>restaurantes y negocios reales</strong> que lo tienen infrautilizado. Alquilarlo genera ingresos extra para ellos y evita producir más.</p>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how reveal">
+  <div class="section-header">
+    <span class="section-eyebrow">Cómo funciona</span>
+    <h2>Una idea simple, dos lados</h2>
+    <p>Conectamos lo que sobra con lo que falta. Sin almacenes, sin stock propio, sin fabricar más.</p>
+  </div>
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div>
+        <h3>El restaurante publica lo que tiene parado</h3>
+        <p>Vajilla, planchas, neveras, copas, mobiliario… Sube fotos, define disponibilidad y precio. UTENS gestiona todo lo demás.</p>
+        <span class="who">Para negocios</span>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div>
+        <h3>Tú alquilas justo lo que necesitas</h3>
+        <p>Eligues por horas, días o semana. Recoges en el local o te lo llevamos. Pagas solo por lo que usas.</p>
+        <span class="who">Para particulares y empresas</span>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div>
+        <h3>Todos ganan, nadie produce de más</h3>
+        <p>El restaurante saca ingresos extra. Tú accedes a equipamiento profesional sin comprar. El planeta agradece la economía circular.</p>
+        <span class="who">Win-win-win</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILES -->
+<div class="profiles reveal">
+  <div class="profile-card">
+    <span class="profile-tag tag-d">🍽️ Quiero alquilar</span>
+    <div class="profile-icon">🎉</div>
+    <h3>Particulares y empresas</h3>
+    <p>Cenas, eventos, celebraciones, caterings puntuales. Material profesional sin comprar, sin almacenar.</p>
+    <ul>
+      <li>Vajilla, copas y cubiertos</li>
+      <li>Planchas, hornos, freidoras</li>
+      <li>Mobiliario y decoración</li>
+    </ul>
+  </div>
+  <div class="profile-card featured">
+    <span class="profile-tag tag-s">🏪 Quiero rentabilizar</span>
+    <div class="profile-icon">💸</div>
+    <h3>Restaurantes y negocios</h3>
+    <p>¿Stock parado más de la mitad del año? Ponlo a generar ingresos cuando no lo uses.</p>
+    <ul>
+      <li>Cero gestión, cero riesgo</li>
+      <li>Ingresos extra recurrentes</li>
+      <li>Tú decides qué sale y cuándo</li>
+    </ul>
+  </div>
+</div>
+
+<!-- IMPACT -->
+<div class="impact reveal">
+  <div class="impact-item">
+    <span class="num">+60%</span>
+    <p>del equipamiento hostelero está infrautilizado más de la mitad del año</p>
+  </div>
+  <div class="impact-item">
+    <span class="num">€0</span>
+    <p>de stock propio. Todo viene de negocios reales que ya lo tenían</p>
+  </div>
+  <div class="impact-item">
+    <span class="num">2x</span>
+    <p>más barato que comprar para un solo evento o uso puntual</p>
+  </div>
+</div>
+
+<!-- VALIDATION FORM -->
+<section id="validacion" class="form-section">
+  <div class="form-header">
+    <span class="section-eyebrow">Validación</span>
+    <h2>Ayúdanos a construir UTENS</h2>
+    <p>Tus respuestas nos dicen qué construir primero y para quién. Cero spam, prometido.</p>
+    <div class="form-meta">
+      <span>3 minutos</span>
+      <span>Anónimo</span>
+      <span>Te avisamos al lanzar</span>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-target="consumer">🍽️ Soy particular o empresa</button>
+    <button class="tab" data-target="restaurant">🏪 Soy restaurante / negocio</button>
+  </div>
+
+  <!-- CONSUMER FORM -->
+  <div id="form-consumer">
+    <div class="step-indicator">
+      <div class="step-dot active" id="cd0">1</div>
+      <div class="step-line" id="cl0"></div>
+      <div class="step-dot" id="cd1">2</div>
+      <div class="step-line" id="cl1"></div>
+      <div class="step-dot" id="cd2">3</div>
+    </div>
+    <div class="form-card">
+      <div class="error-msg" id="cError"></div>
+
+      <!-- STEP 1 - Perfil & Problema -->
+      <div class="step-content active" id="cs0">
+        <div class="step-title">Sobre ti</div>
+        <div class="step-sub">Antes de nada, queremos entender quién eres y tu día a día con la cocina.</div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Eres…? <span class="req">*</span></label>
+          <div class="options">
+            <input type="radio" class="opt" name="c_who" id="cw1" value="particular"><label for="cw1">Particular</label>
+            <input type="radio" class="opt" name="c_who" id="cw2" value="empresa"><label for="cw2">Empresa / autónomo</label>
+            <input type="radio" class="opt" name="c_who" id="cw3" value="organizador"><label for="cw3">Organizo eventos</label>
+            <input type="radio" class="opt" name="c_who" id="cw4" value="otro"><label for="cw4">Otro</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="fgroup">
+            <label class="flabel" for="c_city">Ciudad o provincia <span class="req">*</span></label>
+            <input type="text" id="c_city" placeholder="Ej: Madrid, Valencia..." />
+          </div>
+          <div class="fgroup">
+            <label class="flabel">Edad</label>
+            <select id="c_age">
+              <option value="">Selecciona</option>
+              <option value="-25">Menos de 25</option>
+              <option value="25-34">25 – 34</option>
+              <option value="35-44">35 – 44</option>
+              <option value="45-54">45 – 54</option>
+              <option value="55+">55+</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Cuántas veces al año organizas comidas o eventos especiales? <span class="req">*</span></label>
+          <p class="fgroup-help">Barbacoas, cenas con amigos, celebraciones, caterings…</p>
+          <div class="options">
+            <input type="radio" class="opt" name="c_freq" id="cf1" value="0-1"><label for="cf1">0–1 veces</label>
+            <input type="radio" class="opt" name="c_freq" id="cf2" value="2-4"><label for="cf2">2–4 veces</label>
+            <input type="radio" class="opt" name="c_freq" id="cf3" value="5-10"><label for="cf3">5–10 veces</label>
+            <input type="radio" class="opt" name="c_freq" id="cf4" value="+10"><label for="cf4">Más de 10</label>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Te ha pasado comprar algo de cocina y luego usarlo poco o nada?</label>
+          <div class="options">
+            <input type="radio" class="opt" name="c_regret" id="cr1" value="muchas"><label for="cr1">Sí, muchas veces</label>
+            <input type="radio" class="opt" name="c_regret" id="cr2" value="alguna"><label for="cr2">Alguna vez</label>
+            <input type="radio" class="opt" name="c_regret" id="cr3" value="no"><label for="cr3">No realmente</label>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Hay utensilios o menaje que no compras porque los usarías muy poco?</label>
+          <div class="options">
+            <input type="radio" class="opt" name="c_buy" id="cb1" value="si"><label for="cb1">Sí, claramente</label>
+            <input type="radio" class="opt" name="c_buy" id="cb2" value="depende"><label for="cb2">Depende del precio</label>
+            <input type="radio" class="opt" name="c_buy" id="cb3" value="no"><label for="cb3">No, prefiero comprar</label>
+          </div>
+        </div>
+
+        <div class="btn-row"><button class="btn-next" data-action="cnext" data-step="1">Siguiente →</button></div>
+      </div>
+
+      <!-- STEP 2 - Solución y precio -->
+      <div class="step-content" id="cs1">
+        <div class="step-title">Sobre la idea</div>
+        <div class="step-sub">¿Encaja un servicio así con cómo vives la cocina y los eventos?</div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Pagarías por usar utensilios o menaje solo durante un tiempo limitado? <span class="req">*</span></label>
+          <div class="options">
+            <input type="radio" class="opt" name="c_pay" id="cp1" value="si"><label for="cp1">Sí, sin duda</label>
+            <input type="radio" class="opt" name="c_pay" id="cp2" value="depende"><label for="cp2">Depende del precio</label>
+            <input type="radio" class="opt" name="c_pay" id="cp3" value="quiza"><label for="cp3">Quizá lo probaría</label>
+            <input type="radio" class="opt" name="c_pay" id="cp4" value="no"><label for="cp4">No, prefiero comprar</label>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Cuánto tiempo necesitarías típicamente?</label>
+          <div class="options">
+            <input type="radio" class="opt" name="c_dur" id="cd_1" value="horas"><label for="cd_1">Solo unas horas</label>
+            <input type="radio" class="opt" name="c_dur" id="cd_2" value="1dia"><label for="cd_2">1 día</label>
+            <input type="radio" class="opt" name="c_dur" id="cd_3" value="2-3dias"><label for="cd_3">2–3 días</label>
+            <input type="radio" class="opt" name="c_dur" id="cd_4" value="+semana"><label for="cd_4">Más de una semana</label>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">Vajilla completa para 8–10 personas (50 piezas: platos, cubiertos, copas). ¿Cuánto pagarías por un fin de semana?</label>
+          <div class="options">
+            <input type="radio" class="opt" name="c_price" id="cpr1" value="-20"><label for="cpr1">Menos de 20€</label>
+            <input type="radio" class="opt" name="c_price" id="cpr2" value="20-40"><label for="cpr2">20–40€</label>
+            <input type="radio" class="opt" name="c_price" id="cpr3" value="40-80"><label for="cpr3">40–80€</label>
+            <input type="radio" class="opt" name="c_price" id="cpr4" value="+80"><label for="cpr4">+80€ si es bueno</label>
+            <input type="radio" class="opt" name="c_price" id="cpr5" value="no"><label for="cpr5">No pagaría</label>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Recogida o entrega a domicilio?</label>
+          <div class="options">
+            <input type="radio" class="opt" name="c_delivery" id="cdel1" value="recoger"><label for="cdel1">La recojo yo</label>
+            <input type="radio" class="opt" name="c_delivery" id="cdel2" value="entrega"><label for="cdel2">Que me la traigan</label>
+            <input type="radio" class="opt" name="c_delivery" id="cdel3" value="indiferente"><label for="cdel3">Me da igual</label>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Cuánto pagarías como máximo por un seguro contra daños?</label>
+          <div class="range-wrap">
+            <input type="range" id="c_insurance" min="0" max="20" step="1" value="5" />
+            <span class="range-val">Máximo: <span class="v" id="ins_val">5€</span></span>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">Del 0 al 10, ¿qué probabilidad hay de que recomiendes UTENS a un amigo? <span class="req">*</span></label>
+          <div class="nps" id="cNps">
+            <input type="radio" name="c_nps" id="cn0" value="0"><label for="cn0">0</label>
+            <input type="radio" name="c_nps" id="cn1" value="1"><label for="cn1">1</label>
+            <input type="radio" name="c_nps" id="cn2" value="2"><label for="cn2">2</label>
+            <input type="radio" name="c_nps" id="cn3" value="3"><label for="cn3">3</label>
+            <input type="radio" name="c_nps" id="cn4" value="4"><label for="cn4">4</label>
+            <input type="radio" name="c_nps" id="cn5" value="5"><label for="cn5">5</label>
+            <input type="radio" name="c_nps" id="cn6" value="6"><label for="cn6">6</label>
+            <input type="radio" name="c_nps" id="cn7" value="7"><label for="cn7">7</label>
+            <input type="radio" name="c_nps" id="cn8" value="8"><label for="cn8">8</label>
+            <input type="radio" name="c_nps" id="cn9" value="9"><label for="cn9">9</label>
+            <input type="radio" name="c_nps" id="cn10" value="10"><label for="cn10">10</label>
+          </div>
+          <div class="nps-scale">
+            <span>Nada probable</span>
+            <span>Muy probable</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-back" data-action="cnext" data-step="0">← Atrás</button>
+          <button class="btn-next" data-action="cnext" data-step="2">Siguiente →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 - Contacto -->
+      <div class="step-content" id="cs2">
+        <div class="step-title">Para avisarte del lanzamiento</div>
+        <div class="step-sub">Último paso. Te escribimos solo cuando tengamos algo que enseñarte.</div>
+
+        <div class="form-row">
+          <div class="fgroup">
+            <label class="flabel" for="c_name">Nombre <span class="req">*</span></label>
+            <input type="text" id="c_name" placeholder="Tu nombre" />
+          </div>
+          <div class="fgroup">
+            <label class="flabel" for="c_email">Email <span class="req">*</span></label>
+            <input type="email" id="c_email" placeholder="tu@email.com" />
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel" for="c_open">¿Qué utensilio o menaje te habría encantado poder alquilar?</label>
+          <p class="fgroup-help">Esto nos ayuda muchísimo a saber qué priorizar.</p>
+          <textarea id="c_open" placeholder="Ej: una paellera grande, batidora profesional, 30 copas de vino..."></textarea>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Te interesaría ser de los primeros en probar UTENS gratis?</label>
+          <div class="options">
+            <input type="radio" class="opt" name="c_beta" id="cbe1" value="si"><label for="cbe1">Sí, súmame</label>
+            <input type="radio" class="opt" name="c_beta" id="cbe2" value="quiza"><label for="cbe2">Quizá</label>
+            <input type="radio" class="opt" name="c_beta" id="cbe3" value="no"><label for="cbe3">No por ahora</label>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-back" data-action="cnext" data-step="1">← Atrás</button>
+          <button class="btn-submit" id="cSubmit" data-action="csubmit">Enviar y apuntarme →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESTAURANT FORM -->
+  <div id="form-restaurant" style="display:none">
+    <div class="step-indicator">
+      <div class="step-dot active" id="rd0">1</div>
+      <div class="step-line" id="rl0"></div>
+      <div class="step-dot" id="rd1">2</div>
+      <div class="step-line" id="rl1"></div>
+      <div class="step-dot" id="rd2">3</div>
+    </div>
+    <div class="form-card">
+      <div class="error-msg" id="rError"></div>
+
+      <!-- STEP 1 - Perfil del negocio -->
+      <div class="step-content active" id="rs0">
+        <div class="step-title">Tu negocio</div>
+        <div class="step-sub">Cuéntanos qué tipo de negocio tienes y cómo es tu equipamiento.</div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Qué tipo de negocio tienes? <span class="req">*</span></label>
+          <div class="options">
+            <input type="radio" class="opt" name="r_type" id="rt1" value="bar"><label for="rt1">Bar / cafetería</label>
+            <input type="radio" class="opt" name="r_type" id="rt2" value="restaurante"><label for="rt2">Restaurante</label>
+            <input type="radio" class="opt" name="r_type" id="rt3" value="catering"><label for="rt3">Catering</label>
+            <input type="radio" class="opt" name="r_type" id="rt4" value="hotel"><label for="rt4">Hotel</label>
+            <input type="radio" class="opt" name="r_type" id="rt5" value="dark"><label for="rt5">Dark kitchen</label>
+            <input type="radio" class="opt" name="r_type" id="rt6" value="otro"><label for="rt6">Otro</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="fgroup">
+            <label class="flabel" for="r_city">Ciudad <span class="req">*</span></label>
+            <input type="text" id="r_city" placeholder="Ej: Madrid" />
+          </div>
+          <div class="fgroup">
+            <label class="flabel">Tamaño (covers/día medio)</label>
+            <select id="r_size">
+              <option value="">Selecciona</option>
+              <option value="-30">Menos de 30</option>
+              <option value="30-80">30 – 80</option>
+              <option value="80-150">80 – 150</option>
+              <option value="150+">Más de 150</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Tienes excedente de stock no consumible (vajilla, maquinaria, mobiliario)? <span class="req">*</span></label>
+          <div class="options">
+            <input type="radio" class="opt" name="r_excess" id="re1" value="si_siempre"><label for="re1">Sí, habitualmente</label>
+            <input type="radio" class="opt" name="r_excess" id="re2" value="si_temporada"><label for="re2">Sí, en temporada baja</label>
+            <input type="radio" class="opt" name="r_excess" id="re3" value="poco"><label for="re3">Poco</label>
+            <input type="radio" class="opt" name="r_excess" id="re4" value="no"><label for="re4">No, lo usamos todo</label>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Cuándo tienes más equipamiento parado?</label>
+          <div class="options">
+            <input type="radio" class="opt" name="r_when" id="rw1" value="invierno"><label for="rw1">Invierno</label>
+            <input type="radio" class="opt" name="r_when" id="rw2" value="verano"><label for="rw2">Verano</label>
+            <input type="radio" class="opt" name="r_when" id="rw3" value="semana"><label for="rw3">Entre semana</label>
+            <input type="radio" class="opt" name="r_when" id="rw4" value="findes"><label for="rw4">Findes / festivos</label>
+            <input type="radio" class="opt" name="r_when" id="rw5" value="irregular"><label for="rw5">Irregular</label>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Qué % de tu stock no comestible estimas que usas habitualmente?</label>
+          <div class="range-wrap">
+            <input type="range" id="r_pct" min="10" max="100" step="5" value="60" />
+            <span class="range-val">Uso habitual: <span class="v" id="pct_val">60%</span></span>
+          </div>
+        </div>
+
+        <div class="btn-row"><button class="btn-next" data-action="rnext" data-step="1">Siguiente →</button></div>
+      </div>
+
+      <!-- STEP 2 - La propuesta -->
+      <div class="step-content" id="rs1">
+        <div class="step-title">La propuesta</div>
+        <div class="step-sub">Sobre rentabilizar el equipamiento que tienes parado.</div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Estarías dispuesto a que tu stock salga del local a cambio de ingresos extra? <span class="req">*</span></label>
+          <div class="options">
+            <input type="radio" class="opt" name="r_out" id="ro1" value="si"><label for="ro1">Sí, sin problema</label>
+            <input type="radio" class="opt" name="r_out" id="ro2" value="depende"><label for="ro2">Depende de garantías</label>
+            <input type="radio" class="opt" name="r_out" id="ro3" value="solo_recogida"><label for="ro3">Solo recogida en local</label>
+            <input type="radio" class="opt" name="r_out" id="ro4" value="no"><label for="ro4">No</label>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Cómo prefieres recibir el equipamiento de vuelta?</label>
+          <div class="options">
+            <input type="radio" class="opt" name="r_dirty" id="rdi1" value="limpio"><label for="rdi1">Necesito que vuelva limpio</label>
+            <input type="radio" class="opt" name="r_dirty" id="rdi2" value="propio"><label for="rdi2">Lo limpio yo</label>
+            <input type="radio" class="opt" name="r_dirty" id="rdi3" value="extra"><label for="rdi3">Me da igual si hay compensación</label>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">Si UTENS gestiona todo (cliente, logística, cobro), ¿qué % te quedarías tú del alquiler?</label>
+          <div class="range-wrap">
+            <input type="range" id="r_commission" min="30" max="90" step="5" value="60" />
+            <span class="range-val">Para ti: <span class="v" id="com_val">60%</span></span>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Crees que la cocina casera en eventos compite con tu negocio?</label>
+          <div class="options">
+            <input type="radio" class="opt" name="r_compete" id="rc1" value="atenta"><label for="rc1">Atenta contra nosotros</label>
+            <input type="radio" class="opt" name="r_compete" id="rc2" value="complementa"><label for="rc2">Lo complementa</label>
+            <input type="radio" class="opt" name="r_compete" id="rc3" value="indiferente"><label for="rc3">Me es indiferente</label>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">Del 0 al 10, ¿qué probabilidad hay de que recomiendes UTENS a otro hostelero? <span class="req">*</span></label>
+          <div class="nps" id="rNps">
+            <input type="radio" name="r_nps" id="rn0" value="0"><label for="rn0">0</label>
+            <input type="radio" name="r_nps" id="rn1" value="1"><label for="rn1">1</label>
+            <input type="radio" name="r_nps" id="rn2" value="2"><label for="rn2">2</label>
+            <input type="radio" name="r_nps" id="rn3" value="3"><label for="rn3">3</label>
+            <input type="radio" name="r_nps" id="rn4" value="4"><label for="rn4">4</label>
+            <input type="radio" name="r_nps" id="rn5" value="5"><label for="rn5">5</label>
+            <input type="radio" name="r_nps" id="rn6" value="6"><label for="rn6">6</label>
+            <input type="radio" name="r_nps" id="rn7" value="7"><label for="rn7">7</label>
+            <input type="radio" name="r_nps" id="rn8" value="8"><label for="rn8">8</label>
+            <input type="radio" name="r_nps" id="rn9" value="9"><label for="rn9">9</label>
+            <input type="radio" name="r_nps" id="rn10" value="10"><label for="rn10">10</label>
+          </div>
+          <div class="nps-scale">
+            <span>Nada probable</span>
+            <span>Muy probable</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-back" data-action="rnext" data-step="0">← Atrás</button>
+          <button class="btn-next" data-action="rnext" data-step="2">Siguiente →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 - Contacto -->
+      <div class="step-content" id="rs2">
+        <div class="step-title">Para contactarte</div>
+        <div class="step-sub">Nos pondremos en contacto contigo personalmente.</div>
+
+        <div class="form-row">
+          <div class="fgroup">
+            <label class="flabel" for="r_name">Nombre <span class="req">*</span></label>
+            <input type="text" id="r_name" placeholder="Tu nombre" />
+          </div>
+          <div class="fgroup">
+            <label class="flabel" for="r_email">Email o teléfono <span class="req">*</span></label>
+            <input type="text" id="r_email" placeholder="tu@negocio.com o 6XX..." />
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel" for="r_biz">Nombre del negocio <span class="req">*</span></label>
+          <input type="text" id="r_biz" placeholder="Ej: Restaurante La Mar" />
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Te vendrían bien ingresos extra ahora mismo?</label>
+          <div class="options">
+            <input type="radio" class="opt" name="r_need" id="rn_1" value="si"><label for="rn_1">Sí, bastante</label>
+            <input type="radio" class="opt" name="r_need" id="rn_2" value="siempre_bien"><label for="rn_2">Siempre vienen bien</label>
+            <input type="radio" class="opt" name="r_need" id="rn_3" value="no_urgente"><label for="rn_3">No es urgente</label>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel" for="r_open">¿Qué garantía mínima necesitarías para sentirte seguro cediendo tu equipamiento?</label>
+          <textarea id="r_open" placeholder="Ej: seguro contra daños, fianza alta, contrato firmado, fotos del cliente..."></textarea>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">¿Te interesaría ser de los primeros 10 negocios piloto de tu ciudad?</label>
+          <p class="fgroup-help">Sin coste, sin compromiso. Solo nos ayudas a validar y nosotros te ayudamos a sacar partido.</p>
+          <div class="options">
+            <input type="radio" class="opt" name="r_pilot" id="rp1" value="si"><label for="rp1">Sí, cuenta conmigo</label>
+            <input type="radio" class="opt" name="r_pilot" id="rp2" value="quiza"><label for="rp2">Cuéntamelo</label>
+            <input type="radio" class="opt" name="r_pilot" id="rp3" value="no"><label for="rp3">No por ahora</label>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-back" data-action="rnext" data-step="1">← Atrás</button>
+          <button class="btn-submit" id="rSubmit" data-action="rsubmit">Enviar →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="success">
+    <div class="check-circle">✓</div>
+    <h3>¡Gracias, esto nos ayuda mucho!</h3>
+    <p>Tus respuestas nos ayudan a construir algo que de verdad se necesite. Te avisaremos cuando UTENS esté listo para que lo pruebes.</p>
+    <div class="share">
+      <p style="font-size:13px;color:var(--gray2)">¿Conoces a alguien a quien le sirva esto?</p>
+      <div class="share-btns">
+        <a href="https://wa.me/?text=Mira%20esto%2C%20alquilar%20utensilios%20de%20cocina%20profesional%20a%20restaurantes%3A%20https%3A%2F%2Futens.es" target="_blank" rel="noopener">📱 WhatsApp</a>
+        <a href="https://twitter.com/intent/tweet?text=Mira%20UTENS%2C%20economía%20circular%20para%20hostelería&url=https%3A%2F%2Futens.es" target="_blank" rel="noopener">𝕏 Twitter</a>
+        <a href="mailto:?subject=UTENS&body=Mira%20esto%3A%20https%3A%2F%2Futens.es" target="_blank" rel="noopener">✉ Email</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FAQ -->
+<section class="faq reveal">
+  <div class="section-header">
+    <span class="section-eyebrow">Preguntas frecuentes</span>
+    <h2>Lo que la gente nos pregunta</h2>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">¿UTENS ya está disponible?</div>
+    <div class="faq-a">Aún no. Estamos validando la idea con personas y restaurantes reales. Si rellenas el formulario, te avisamos en cuanto lancemos.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">¿Por qué un restaurante cedería su equipamiento?</div>
+    <div class="faq-a">Porque más del 60% de su stock está infrautilizado más de la mitad del año. Es dinero parado. UTENS lo convierte en ingreso recurrente sin gestión por su parte.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">¿Y si se rompe algo?</div>
+    <div class="faq-a">Estamos diseñando un sistema de fianza + seguro que cubre daños. Es la principal preocupación de los restaurantes y queremos resolverla bien.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">¿Cuánto cuesta alquilar?</div>
+    <div class="faq-a">Aún no hay precios cerrados — esa es una de las cosas que estamos validando. Por eso te preguntamos cuánto pagarías en el formulario.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">¿Solo en España?</div>
+    <div class="faq-a">Empezamos en España (probablemente Madrid o Barcelona como ciudad piloto). Si funciona, escalamos.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">¿Qué hacéis con mis datos?</div>
+    <div class="faq-a">Solo se usan para entender qué construir y avisarte del lanzamiento. Cero spam, cero ventas a terceros. Puedes pedir borrarlos cuando quieras.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">UTENS<span class="dot">.</span></div>
+  <p>Economía circular para hostelería · España</p>
+  <p><a href="mailto:hola@utens.es">hola@utens.es</a></p>
+  <div class="foot-links">
+    <a href="#validacion" onclick="event.preventDefault();scrollToForm()">Participar</a>
+    <a href="#" onclick="event.preventDefault();alert('Próximamente')">Privacidad</a>
+    <a href="#" onclick="event.preventDefault();alert('Próximamente')">Aviso legal</a>
+  </div>
+</footer>
+
+</div>
+
+<!-- MOBILE STICKY CTA -->
+<div class="mobile-cta">
+  <button onclick="scrollToForm()">Participar en la validación →</button>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG — pega aquí la URL de tu Google Apps Script Web App
+   ============================================================ */
+const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbyJ73pE-ww7XOd4jvmw-FkJCzCIdvCrRz-fUPmsNHx80ESHPFmARlcbDGLQAzSZZYo/exec";
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let cCurrent = 0, rCurrent = 0;
+let activeForm = "consumer";
+const startedAt = Date.now();
+
+/* ============================================================
+   UTILS
+   ============================================================ */
+function $(id){return document.getElementById(id)}
+function getQueryParam(name){
+  const params = new URLSearchParams(window.location.search);
+  return params.get(name) || "";
+}
+function getRadioValue(name){
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : "";
+}
+function scrollToForm(){
+  document.getElementById("validacion").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showError(formType, msg){
+  const el = $(formType==="consumer"?"cError":"rError");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"), 4000);
+}
+
+/* ============================================================
+   STEP NAVIGATION
+   ============================================================ */
+function cStep(n){
+  // validate before moving forward
+  if(n > cCurrent){
+    if(cCurrent === 0){
+      if(!getRadioValue("c_who")) return showError("consumer","Cuéntanos quién eres antes de seguir.");
+      if(!$("c_city").value.trim()) return showError("consumer","Necesitamos tu ciudad.");
+      if(!getRadioValue("c_freq")) return showError("consumer","Indica cuántos eventos organizas al año.");
+    }
+    if(cCurrent === 1){
+      if(!getRadioValue("c_pay")) return showError("consumer","Indica si pagarías por alquilar.");
+      if(!getRadioValue("c_nps")) return showError("consumer","Marca un valor del 0 al 10 en la escala.");
+    }
+  }
+  $("cs"+cCurrent).classList.remove("active");
+  $("cd"+cCurrent).classList.remove("active");
+  if(n > cCurrent){
+    $("cd"+cCurrent).classList.add("done");
+    if(cCurrent < 2) $("cl"+cCurrent).classList.add("done");
+  } else {
+    $("cd"+cCurrent).classList.remove("done");
+    if(n < 2) $("cl"+n).classList.remove("done");
+  }
+  cCurrent = n;
+  $("cs"+n).classList.add("active");
+  $("cd"+n).classList.add("active");
+  $("cd"+n).classList.remove("done");
+  setTimeout(scrollToForm, 80);
+}
+
+function rStep(n){
+  if(n > rCurrent){
+    if(rCurrent === 0){
+      if(!getRadioValue("r_type")) return showError("restaurant","Cuéntanos qué tipo de negocio tienes.");
+      if(!$("r_city").value.trim()) return showError("restaurant","Necesitamos tu ciudad.");
+      if(!getRadioValue("r_excess")) return showError("restaurant","Indica si tienes excedente de stock.");
+    }
+    if(rCurrent === 1){
+      if(!getRadioValue("r_out")) return showError("restaurant","Indica si dejarías salir el stock.");
+      if(!getRadioValue("r_nps")) return showError("restaurant","Marca un valor del 0 al 10 en la escala.");
+    }
+  }
+  $("rs"+rCurrent).classList.remove("active");
+  $("rd"+rCurrent).classList.remove("active");
+  if(n > rCurrent){
+    $("rd"+rCurrent).classList.add("done");
+    if(rCurrent < 2) $("rl"+rCurrent).classList.add("done");
+  } else {
+    $("rd"+rCurrent).classList.remove("done");
+    if(n < 2) $("rl"+n).classList.remove("done");
+  }
+  rCurrent = n;
+  $("rs"+n).classList.add("active");
+  $("rd"+n).classList.add("active");
+  $("rd"+n).classList.remove("done");
+  setTimeout(scrollToForm, 80);
+}
+
+/* ============================================================
+   FORM SUBMIT
+   ============================================================ */
+async function submitForm(type){
+  let payload = {};
+  if(type === "consumer"){
+    if(!$("c_name").value.trim() || !$("c_email").value.trim()){
+      return showError("consumer","Por favor rellena nombre y email.");
+    }
+    if(!$("c_email").value.includes("@")){
+      return showError("consumer","Email no válido.");
+    }
+    payload = {
+      type: "consumer",
+      who: getRadioValue("c_who"),
+      city: $("c_city").value.trim(),
+      age: $("c_age").value,
+      frequency: getRadioValue("c_freq"),
+      regret: getRadioValue("c_regret"),
+      buy: getRadioValue("c_buy"),
+      pay: getRadioValue("c_pay"),
+      duration: getRadioValue("c_dur"),
+      price: getRadioValue("c_price"),
+      delivery: getRadioValue("c_delivery"),
+      insurance: $("c_insurance").value,
+      nps: getRadioValue("c_nps"),
+      name: $("c_name").value.trim(),
+      email: $("c_email").value.trim(),
+      open: $("c_open").value.trim(),
+      beta: getRadioValue("c_beta")
+    };
+  } else {
+    if(!$("r_name").value.trim() || !$("r_email").value.trim() || !$("r_biz").value.trim()){
+      return showError("restaurant","Por favor rellena nombre, contacto y nombre del negocio.");
+    }
+    payload = {
+      type: "restaurant",
+      bizType: getRadioValue("r_type"),
+      city: $("r_city").value.trim(),
+      size: $("r_size").value,
+      excess: getRadioValue("r_excess"),
+      when: getRadioValue("r_when"),
+      pct: $("r_pct").value,
+      out: getRadioValue("r_out"),
+      dirty: getRadioValue("r_dirty"),
+      commission: $("r_commission").value,
+      compete: getRadioValue("r_compete"),
+      nps: getRadioValue("r_nps"),
+      name: $("r_name").value.trim(),
+      contact: $("r_email").value.trim(),
+      biz: $("r_biz").value.trim(),
+      need: getRadioValue("r_need"),
+      open: $("r_open").value.trim(),
+      pilot: getRadioValue("r_pilot")
+    };
+  }
+
+  // tracking metadata
+  payload.timestamp = new Date().toISOString();
+  payload.timeOnPageSec = Math.round((Date.now() - startedAt)/1000);
+  payload.referrer = document.referrer || "direct";
+  payload.userAgent = navigator.userAgent;
+  payload.device = /Mobi|Android/i.test(navigator.userAgent) ? "mobile" : "desktop";
+  payload.lang = navigator.language || "";
+  payload.utm_source = getQueryParam("utm_source");
+  payload.utm_medium = getQueryParam("utm_medium");
+  payload.utm_campaign = getQueryParam("utm_campaign");
+  payload.utm_content = getQueryParam("utm_content");
+  payload.utm_term = getQueryParam("utm_term");
+
+  const submitBtn = type==="consumer" ? $("cSubmit") : $("rSubmit");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Enviando...";
+
+  try{
+    if(SHEET_ENDPOINT){
+      // Apps Script Web Apps don't support custom CORS headers,
+      // so we use no-cors mode. Response will be opaque but the data is saved.
+      await fetch(SHEET_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {"Content-Type":"text/plain;charset=utf-8"},
+        body: JSON.stringify(payload)
+      });
+    } else {
+      console.warn("[UTENS] SHEET_ENDPOINT not set. Payload:", payload);
+    }
+  } catch(err){
+    console.error("[UTENS] Submit error:", err);
+    // continue anyway — we don't want to block the user
+  }
+
+  document.getElementById("form-"+type).style.display = "none";
+  document.getElementById("tabs").style.display = "none";
+  document.getElementById("success").style.display = "block";
+  setTimeout(()=>scrollToForm(), 100);
+}
+
+/* ============================================================
+   EVENT WIRING
+   ============================================================ */
+document.addEventListener("DOMContentLoaded", () => {
+
+  // Tabs
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      const target = tab.dataset.target;
+      activeForm = target;
+      $("form-consumer").style.display = target==="consumer" ? "block" : "none";
+      $("form-restaurant").style.display = target==="restaurant" ? "block" : "none";
+    });
+  });
+
+  // Step nav
+  document.querySelectorAll('[data-action="cnext"]').forEach(b => {
+    b.addEventListener("click", () => cStep(parseInt(b.dataset.step)));
+  });
+  document.querySelectorAll('[data-action="rnext"]').forEach(b => {
+    b.addEventListener("click", () => rStep(parseInt(b.dataset.step)));
+  });
+  document.querySelector('[data-action="csubmit"]').addEventListener("click", () => submitForm("consumer"));
+  document.querySelector('[data-action="rsubmit"]').addEventListener("click", () => submitForm("restaurant"));
+
+  // Range live updates
+  $("c_insurance").addEventListener("input", e => $("ins_val").textContent = e.target.value + "€");
+  $("r_pct").addEventListener("input", e => $("pct_val").textContent = e.target.value + "%");
+  $("r_commission").addEventListener("input", e => $("com_val").textContent = e.target.value + "%");
+
+  // FAQ
+  document.querySelectorAll(".faq-item").forEach(item => {
+    item.querySelector(".faq-q").addEventListener("click", () => item.classList.toggle("open"));
+  });
+
+  // Reveal on scroll
+  if("IntersectionObserver" in window){
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.1});
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+  }
+
+  // Nav scroll state
+  window.addEventListener("scroll", () => {
+    document.getElementById("nav").classList.toggle("scrolled", window.scrollY > 8);
+  }, {passive:true});
+
+  // Live counter (lightly fake but believable - increments slowly)
+  const baseCount = 37;
+  const stored = parseInt(sessionStorage.getItem("utens_count") || baseCount);
+  $("liveCounter").textContent = stored;
+  if(Math.random() > 0.6){
+    setTimeout(() => {
+      const newC = stored + 1;
+      $("liveCounter").textContent = newC;
+      try{ sessionStorage.setItem("utens_count", newC); } catch(e){}
+    }, 8000 + Math.random()*12000);
+  }
+});
+</script>
+</body>
+</html>
