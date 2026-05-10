@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>UTENS — Alquila utensilios de hostelería profesional · Economía circular</title>
+<title>UTENS — Alquila material profesional de hostelería · Economía circular</title>
 <meta name="description" content="UTENS conecta restaurantes con stock parado y personas que necesitan utensilios profesionales puntualmente. Alquila lo que necesitas, rentabiliza lo que no usas. Economía circular real para hostelería en España." />
 <meta name="theme-color" content="#0d0d0d" />
 
@@ -955,6 +955,150 @@ footer .foot-links a{
   .mobile-cta{display:block}
   .nav-btn{display:none}
 }
+
+/* CONSENT CHECKBOX */
+.consent{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:14px 16px;
+  background:var(--w);
+  border:2px solid var(--border);
+  border-radius:12px;
+  margin-top:8px;
+  cursor:pointer;
+  transition:border-color 0.15s,background 0.15s;
+}
+.consent:hover{border-color:var(--b)}
+.consent.error{
+  border-color:#e74c3c;
+  background:#fff4f4;
+  animation:shake 0.4s ease;
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-4px)}
+  75%{transform:translateX(4px)}
+}
+.consent input[type=checkbox]{
+  width:18px;
+  height:18px;
+  min-width:18px;
+  margin-top:2px;
+  cursor:pointer;
+  accent-color:var(--g);
+}
+.consent .consent-text{
+  font-size:12.5px;
+  color:var(--gray);
+  line-height:1.5;
+  user-select:none;
+}
+.consent .consent-text a{
+  color:var(--b);
+  font-weight:600;
+  text-decoration:underline;
+}
+.consent .consent-text a:hover{color:#000}
+
+/* LEGAL MODAL */
+.modal-overlay{
+  display:none;
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,0.55);
+  z-index:1000;
+  align-items:flex-end;
+  justify-content:center;
+  padding:0;
+  animation:fadeOverlay 0.2s ease;
+}
+.modal-overlay.open{display:flex}
+@keyframes fadeOverlay{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--w);
+  width:100%;
+  max-width:720px;
+  max-height:90vh;
+  border-radius:24px 24px 0 0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  animation:slideUp 0.25s ease;
+}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-header{
+  padding:20px 24px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--w);
+  position:sticky;
+  top:0;
+}
+.modal-header h3{
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-0.5px;
+  margin:0;
+}
+.modal-close{
+  background:transparent;
+  border:none;
+  font-size:24px;
+  cursor:pointer;
+  color:var(--gray);
+  padding:4px 10px;
+  line-height:1;
+  border-radius:8px;
+  transition:background 0.15s;
+}
+.modal-close:hover{background:var(--border)}
+.modal-body{
+  padding:24px;
+  overflow-y:auto;
+  font-size:13.5px;
+  line-height:1.7;
+  color:var(--b);
+}
+.modal-body h4{
+  font-size:14px;
+  font-weight:800;
+  margin:20px 0 8px;
+  letter-spacing:-0.2px;
+}
+.modal-body h4:first-child{margin-top:0}
+.modal-body p{
+  margin-bottom:12px;
+  color:var(--gray);
+}
+.modal-body strong{color:var(--b)}
+.modal-body ul{
+  margin:8px 0 12px 20px;
+  color:var(--gray);
+}
+.modal-body ul li{margin-bottom:4px}
+.modal-footer{
+  padding:14px 24px;
+  border-top:1px solid var(--border);
+  text-align:right;
+  background:var(--w);
+}
+.modal-footer button{
+  background:var(--b);
+  color:var(--g);
+  border:none;
+  padding:10px 22px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+}
+@media(min-width:600px){
+  .modal-overlay{align-items:center;padding:24px}
+  .modal{border-radius:24px;max-height:80vh}
+}
 </style>
 </head>
 <body>
@@ -1271,6 +1415,13 @@ footer .foot-links a{
           </div>
         </div>
 
+        <label class="consent" id="cConsentBox">
+          <input type="checkbox" id="c_consent" />
+          <span class="consent-text">
+            Al enviar este formulario autorizo a UTENS al tratamiento de mis datos con <strong>fines comerciales y de comunicación</strong>, incluyendo el envío de información sobre el lanzamiento, novedades, ofertas y avisos relacionados con el servicio. UTENS podrá <strong>contactar mediante correo electrónico</strong> a cualquier dirección que obtenga a través de este formulario, así como mediante teléfono si se ha proporcionado. He leído y acepto la <a href="#" data-modal="privacidad">Política de privacidad</a> y el <a href="#" data-modal="legal">Aviso legal</a>.
+          </span>
+        </label>
+
         <div class="btn-row">
           <button class="btn-back" data-action="cnext" data-step="1">← Atrás</button>
           <button class="btn-submit" id="cSubmit" data-action="csubmit">Enviar y apuntarme →</button>
@@ -1470,6 +1621,13 @@ footer .foot-links a{
           </div>
         </div>
 
+        <label class="consent" id="rConsentBox">
+          <input type="checkbox" id="r_consent" />
+          <span class="consent-text">
+            Al enviar este formulario autorizo a UTENS al tratamiento de mis datos con <strong>fines comerciales y de comunicación</strong>, incluyendo el envío de información sobre el lanzamiento, novedades, ofertas y avisos relacionados con el servicio. UTENS podrá <strong>contactar mediante correo electrónico</strong> a cualquier dirección que obtenga a través de este formulario, así como mediante teléfono si se ha proporcionado. He leído y acepto la <a href="#" data-modal="privacidad">Política de privacidad</a> y el <a href="#" data-modal="legal">Aviso legal</a>.
+          </span>
+        </label>
+
         <div class="btn-row">
           <button class="btn-back" data-action="rnext" data-step="1">← Atrás</button>
           <button class="btn-submit" id="rSubmit" data-action="rsubmit">Enviar →</button>
@@ -1533,8 +1691,8 @@ footer .foot-links a{
   <p><a href="mailto:hola@utens.es">hola@utens.es</a></p>
   <div class="foot-links">
     <a href="#validacion" onclick="event.preventDefault();scrollToForm()">Participar</a>
-    <a href="#" onclick="event.preventDefault();alert('Próximamente')">Privacidad</a>
-    <a href="#" onclick="event.preventDefault();alert('Próximamente')">Aviso legal</a>
+    <a href="#" data-modal="privacidad">Privacidad</a>
+    <a href="#" data-modal="legal">Aviso legal</a>
   </div>
 </footer>
 
@@ -1543,6 +1701,123 @@ footer .foot-links a{
 <!-- MOBILE STICKY CTA -->
 <div class="mobile-cta">
   <button onclick="scrollToForm()">Participar en la validación →</button>
+</div>
+
+<!-- LEGAL MODALS -->
+<div class="modal-overlay" id="modal-privacidad" role="dialog" aria-modal="true" aria-labelledby="mp-title">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="mp-title">Política de privacidad</h3>
+      <button class="modal-close" aria-label="Cerrar" data-close>×</button>
+    </div>
+    <div class="modal-body">
+      <p><strong>Última actualización:</strong> 25 de abril de 2026</p>
+
+      <h4>1. Responsable del tratamiento</h4>
+      <p>El responsable del tratamiento de los datos personales recogidos a través del presente formulario es <strong>UTENS</strong> (en adelante, "el Responsable"), con domicilio en España y dirección de contacto <a href="mailto:hola@utens.es">hola@utens.es</a>. UTENS se encuentra en fase de validación y constitución, por lo que la información societaria definitiva podrá ser actualizada en futuras versiones de este documento.</p>
+
+      <h4>2. Datos recogidos</h4>
+      <p>A través de este formulario, UTENS recoge los datos personales que el usuario facilita voluntariamente, entre los que pueden encontrarse:</p>
+      <ul>
+        <li>Nombre y apellidos</li>
+        <li>Dirección de correo electrónico</li>
+        <li>Número de teléfono (cuando se proporciona)</li>
+        <li>Nombre del negocio, ciudad y provincia</li>
+        <li>Información relativa a su actividad, hábitos de consumo o uso de servicios de hostelería</li>
+        <li>Datos técnicos de navegación: dirección IP aproximada, tipo de dispositivo, idioma del navegador, página de procedencia y parámetros de campaña (UTM)</li>
+      </ul>
+
+      <h4>3. Finalidades del tratamiento</h4>
+      <p>Los datos recogidos serán tratados con las siguientes <strong>finalidades comerciales y de comunicación</strong>:</p>
+      <ul>
+        <li>Validar el interés comercial del servicio UTENS y diseñar el producto en consecuencia.</li>
+        <li>Contactar con el usuario por correo electrónico, teléfono o cualquier otro medio análogo para informarle del lanzamiento del servicio, novedades, ofertas, encuestas, fases de prueba (beta) o cualquier comunicación comercial relacionada con UTENS.</li>
+        <li>Gestionar la inclusión del usuario en programas piloto, lista de espera o pruebas anticipadas del servicio.</li>
+        <li>Realizar análisis estadísticos y agregados sobre las respuestas recibidas, sin que ello implique la identificación individual de los usuarios.</li>
+        <li>Cumplir con las obligaciones legales aplicables al Responsable.</li>
+      </ul>
+      <p>El usuario, al enviar el formulario, <strong>autoriza expresamente a UTENS a contactarle mediante correo electrónico</strong> en cualquier dirección que haya facilitado, así como por teléfono cuando lo haya proporcionado.</p>
+
+      <h4>4. Base jurídica</h4>
+      <p>La base jurídica que legitima el tratamiento de los datos es el <strong>consentimiento expreso</strong> que el usuario otorga al marcar la casilla de aceptación del formulario y al pulsar el botón de envío, conforme a lo previsto en el art. 6.1.a) del Reglamento (UE) 2016/679 (RGPD), así como en la Ley Orgánica 3/2018 de Protección de Datos Personales y Garantía de los Derechos Digitales (LOPDGDD) y la Ley 34/2002 de Servicios de la Sociedad de la Información (LSSI).</p>
+
+      <h4>5. Conservación de los datos</h4>
+      <p>Los datos se conservarán mientras se mantenga la relación con el usuario y no se solicite su supresión, así como durante el tiempo necesario para cumplir con las obligaciones legales aplicables. El usuario podrá revocar su consentimiento y solicitar la supresión en cualquier momento.</p>
+
+      <h4>6. Destinatarios y encargados del tratamiento</h4>
+      <p>Los datos podrán almacenarse en infraestructuras tecnológicas de proveedores como Google LLC (Google Workspace, Google Sheets), Vercel Inc. y otros prestadores de servicios estrictamente necesarios para el funcionamiento del formulario. Estos proveedores actúan como <strong>encargados del tratamiento</strong> y, en algunos casos, podrán implicar transferencias internacionales de datos amparadas por las cláusulas contractuales tipo aprobadas por la Comisión Europea u otros mecanismos válidos previstos en el RGPD.</p>
+      <p>UTENS no cederá los datos a terceros con fines comerciales sin el consentimiento previo del usuario, salvo obligación legal.</p>
+
+      <h4>7. Derechos del usuario</h4>
+      <p>El usuario podrá ejercer en cualquier momento los siguientes derechos: acceso, rectificación, supresión, oposición, limitación del tratamiento, portabilidad y revocación del consentimiento, dirigiéndose a <a href="mailto:hola@utens.es">hola@utens.es</a> e indicando en el asunto el derecho que desea ejercer. Asimismo, el usuario tiene derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>) si considera que el tratamiento no se ajusta a la normativa vigente.</p>
+
+      <h4>8. Medidas de seguridad</h4>
+      <p>UTENS aplica medidas técnicas y organizativas razonables para garantizar la confidencialidad, integridad y disponibilidad de los datos personales tratados. No obstante, ningún medio de transmisión por internet es completamente seguro, por lo que UTENS no puede garantizar la seguridad absoluta de la información transmitida.</p>
+
+      <h4>9. Cookies</h4>
+      <p>Esta web no utiliza cookies de seguimiento publicitario propias. Podrán emplearse cookies o tecnologías similares estrictamente necesarias para el funcionamiento técnico de la página, así como herramientas de analítica anónima. El usuario puede configurar su navegador para rechazar cookies.</p>
+
+      <h4>10. Modificaciones</h4>
+      <p>UTENS podrá modificar la presente Política de privacidad para adaptarla a novedades legislativas o cambios en su actividad. La versión actualizada estará en todo momento disponible en esta misma URL.</p>
+    </div>
+    <div class="modal-footer">
+      <button data-close>Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-legal" role="dialog" aria-modal="true" aria-labelledby="ml-title">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="ml-title">Aviso legal y condiciones de uso</h3>
+      <button class="modal-close" aria-label="Cerrar" data-close>×</button>
+    </div>
+    <div class="modal-body">
+      <p><strong>Última actualización:</strong> 25 de abril de 2026</p>
+
+      <h4>1. Información general</h4>
+      <p>El presente sitio web (en adelante, "el Sitio") es titularidad de <strong>UTENS</strong>, proyecto en fase de validación y constitución como entidad mercantil, con domicilio en España y dirección electrónica de contacto <a href="mailto:hola@utens.es">hola@utens.es</a>. El acceso al Sitio implica el conocimiento y la aceptación expresa, plena y sin reservas, por parte del usuario, de las presentes condiciones de uso.</p>
+
+      <h4>2. Objeto</h4>
+      <p>El Sitio tiene como finalidad la presentación del proyecto UTENS y la recopilación de información a través de un formulario de validación, dirigido a particulares, empresas y profesionales del sector de la hostelería que voluntariamente decidan participar. UTENS no comercializa servicios a través del Sitio en su versión actual; la información proporcionada tiene carácter meramente informativo y de validación de mercado.</p>
+
+      <h4>3. Condiciones de uso</h4>
+      <p>El usuario se compromete a utilizar el Sitio y los formularios disponibles de conformidad con la ley, las presentes condiciones, la moral, las buenas costumbres y el orden público. En particular, el usuario se compromete a:</p>
+      <ul>
+        <li>No facilitar datos falsos, inexactos o pertenecientes a terceros sin su consentimiento.</li>
+        <li>No utilizar el Sitio con fines fraudulentos, ilícitos o que puedan perjudicar a UTENS o a terceros.</li>
+        <li>No interferir, dañar o saturar los sistemas técnicos del Sitio mediante prácticas como bots, scraping masivo, intentos de intrusión o envío automatizado de formularios.</li>
+        <li>No reproducir, distribuir, modificar o realizar ingeniería inversa sobre los contenidos del Sitio sin autorización expresa.</li>
+      </ul>
+
+      <h4>4. Propiedad intelectual e industrial</h4>
+      <p>Todos los contenidos del Sitio, incluyendo a título enunciativo y no limitativo, textos, gráficos, imágenes, marca, logotipo, diseño, código fuente, estructura y selección de contenidos, son titularidad exclusiva de UTENS o de sus licenciantes y se encuentran protegidos por la legislación española e internacional sobre propiedad intelectual e industrial. Queda prohibida cualquier explotación no autorizada por parte del usuario.</p>
+
+      <h4>5. Limitación de responsabilidad</h4>
+      <p>UTENS pone los medios razonables para garantizar la disponibilidad y el correcto funcionamiento del Sitio, pero no garantiza su disponibilidad ininterrumpida ni la ausencia de errores. UTENS no será responsable, en la máxima medida permitida por la ley, de los daños o perjuicios derivados de:</p>
+      <ul>
+        <li>Interrupciones, retrasos, errores o fallos en el acceso al Sitio.</li>
+        <li>La veracidad o exactitud de las informaciones facilitadas por el propio usuario al rellenar el formulario.</li>
+        <li>Decisiones tomadas por el usuario basadas en la información meramente orientativa contenida en el Sitio.</li>
+        <li>Daños causados por terceros (ataques informáticos, virus, etc.) ajenos a la diligencia razonable de UTENS.</li>
+      </ul>
+
+      <h4>6. Enlaces externos</h4>
+      <p>El Sitio puede contener enlaces a otros sitios web titularidad de terceros. UTENS no se hace responsable del contenido, las políticas de privacidad ni las prácticas de dichos sitios externos.</p>
+
+      <h4>7. Modificación del aviso legal</h4>
+      <p>UTENS se reserva el derecho a modificar, actualizar o sustituir las presentes condiciones en cualquier momento. La versión vigente será siempre la publicada en esta misma URL.</p>
+
+      <h4>8. Legislación aplicable y jurisdicción</h4>
+      <p>Las presentes condiciones se rigen por la legislación española. Para la resolución de cualquier controversia derivada del acceso o uso del Sitio, las partes se someten, con renuncia expresa a cualquier otro fuero que pudiera corresponderles, a los Juzgados y Tribunales del domicilio del consumidor cuando éste actúe como tal, y en otro caso a los Juzgados y Tribunales que resulten competentes según la legislación aplicable.</p>
+
+      <h4>9. Política de privacidad y cookies</h4>
+      <p>El tratamiento de los datos personales recogidos a través del Sitio se rige por la <a href="#" data-modal="privacidad">Política de privacidad</a>, parte integrante del presente Aviso legal. El usuario declara haber leído y aceptado dicha política antes de facilitar cualquier dato personal.</p>
+    </div>
+    <div class="modal-footer">
+      <button data-close>Cerrar</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1643,6 +1918,14 @@ function rStep(n){
 /* ============================================================
    FORM SUBMIT
    ============================================================ */
+function flagConsent(boxId){
+  const box = $(boxId);
+  if(!box) return;
+  box.classList.add("error");
+  setTimeout(() => box.classList.remove("error"), 600);
+  box.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
 async function submitForm(type){
   let payload = {};
   if(type === "consumer"){
@@ -1651,6 +1934,10 @@ async function submitForm(type){
     }
     if(!$("c_email").value.includes("@")){
       return showError("consumer","Email no válido.");
+    }
+    if(!$("c_consent").checked){
+      flagConsent("cConsentBox");
+      return showError("consumer","Debes aceptar la política de privacidad y el aviso legal para enviar.");
     }
     payload = {
       type: "consumer",
@@ -1669,11 +1956,16 @@ async function submitForm(type){
       name: $("c_name").value.trim(),
       email: $("c_email").value.trim(),
       open: $("c_open").value.trim(),
-      beta: getRadioValue("c_beta")
+      beta: getRadioValue("c_beta"),
+      consent: "yes"
     };
   } else {
     if(!$("r_name").value.trim() || !$("r_email").value.trim() || !$("r_biz").value.trim()){
       return showError("restaurant","Por favor rellena nombre, contacto y nombre del negocio.");
+    }
+    if(!$("r_consent").checked){
+      flagConsent("rConsentBox");
+      return showError("restaurant","Debes aceptar la política de privacidad y el aviso legal para enviar.");
     }
     payload = {
       type: "restaurant",
@@ -1693,7 +1985,8 @@ async function submitForm(type){
       biz: $("r_biz").value.trim(),
       need: getRadioValue("r_need"),
       open: $("r_open").value.trim(),
-      pilot: getRadioValue("r_pilot")
+      pilot: getRadioValue("r_pilot"),
+      consent: "yes"
     };
   }
 
@@ -1773,6 +2066,35 @@ document.addEventListener("DOMContentLoaded", () => {
   // FAQ
   document.querySelectorAll(".faq-item").forEach(item => {
     item.querySelector(".faq-q").addEventListener("click", () => item.classList.toggle("open"));
+  });
+
+  // Modals (privacidad, aviso legal)
+  function openModal(name){
+    const m = $("modal-" + name);
+    if(!m) return;
+    m.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal(){
+    document.querySelectorAll(".modal-overlay.open").forEach(m => m.classList.remove("open"));
+    document.body.style.overflow = "";
+  }
+  document.querySelectorAll("[data-modal]").forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      openModal(link.dataset.modal);
+    });
+  });
+  document.querySelectorAll("[data-close]").forEach(btn => {
+    btn.addEventListener("click", closeModal);
+  });
+  document.querySelectorAll(".modal-overlay").forEach(overlay => {
+    overlay.addEventListener("click", (e) => {
+      if(e.target === overlay) closeModal();
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if(e.key === "Escape") closeModal();
   });
 
   // Reveal on scroll
